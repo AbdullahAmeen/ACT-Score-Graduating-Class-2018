@@ -2,40 +2,176 @@
 <html lang="en">
 
 	<head>
-	
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width">
-		
-		<title>ACT Score Graduating Class 2018</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="dark">
+		<title>ACT Results by State, 2018–2025</title>
+		<meta name="description" content="Interactive map, rankings and trends of average ACT scores, participation and college-readiness benchmarks by U.S. state, graduating classes 2018–2025.">
+		<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23338ced'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='white'%3EACT%3C/text%3E%3C/svg%3E">
 		<link rel="stylesheet" href="css/main.css">
 	</head>
 
 	<body>
-		
-		<div class="header">
-			<h1 style="margin-top:35px; font-size:35px; color:black;">Average ACT Score by State Graduating Class - 2018</h1>
-		</div> <br><br>
-		<div class="footer">
-			<p3 style="font-size:20px;"> <b>Source of Information: The ACT Inc.</b> <a href="https://www.act.org/content/dam/act/unsecured/documents/cccr2018/Average-Scores-by-State.pdf" target="_blank">See The Source Pag </a></p3><br><br>
-			<p1>2018 State Percent of ACT-Tested High School Graduates, Average
-				Composite Score, and Percent Meeting Benchmarks by Subject.</p1>
-			<p2> <br> The best practice is to compare states where the same or similar percentages of graduates were tested<br>
-			(e.g, Alabama 100% and South Carolina 100%; or Kansas 71% and Arizona 66%).<br> </p2><br>
-			<p4> Mapped by: Abdullah Ameen.  &nbsp &nbsp Date: 22 April, 2019</p4>
-			<br><br>
-			<small>&copy; Copyright 2020, Abdullah Ameen</small>
-		</div>
-		
+
+		<header class="header">
+			<p class="eyebrow">College &amp; Career Readiness &middot; Graduating Classes 2018–2025</p>
+			<h1>ACT Results by State, 2018–2025</h1>
+			<p class="lede">Average scores, participation and college-readiness benchmarks for every state across eight graduating classes.
+				Fewer students now take the ACT as states drop mandatory testing, and that shift changes every average on this page.</p>
+		</header>
+
+		<main class="layout">
+
+			<!-- One filter bar scopes every view below -->
+			<section class="controls" aria-label="Choose year and measure">
+				<div class="control-row">
+					<span class="control-label">Class of</span>
+					<button type="button" id="playBtn" class="play-btn" aria-label="Play through the years">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+					</button>
+					<div class="year-group" role="radiogroup" aria-label="Graduating class" id="yearButtons"></div>
+				</div>
+				<div class="control-row">
+					<span class="control-label">Measure</span>
+					<div class="metric-group" role="radiogroup" aria-label="Measure" id="metricButtons"></div>
+					<label class="find">
+						<span class="sr-only">Find a state</span>
+						<select id="stateSelect" class="dropdown"><option value="">Find a state…</option></select>
+					</label>
+				</div>
+			</section>
+
+			<p class="metric-desc" id="metricDesc"></p>
+
+			<!-- Headline numbers -->
+			<section class="kpis" id="kpis" aria-live="polite"></section>
+
+			<!-- Map + state profile -->
+			<section class="grid grid-map">
+				<article class="card needs-metric">
+					<div class="card-head">
+						<div>
+							<h2 id="mapTitle">Map</h2>
+							<p class="sub">Five natural-break classes, held fixed across all years so colors compare over time. Click a state for its profile.</p>
+						</div>
+						<span class="year-badge" id="mapYear"></span>
+					</div>
+					<div class="chart-body">
+						<div id="mapWrap"></div>
+						<div id="legend" class="legend" aria-label="Map legend"></div>
+					</div>
+					<p class="na-msg"></p>
+				</article>
+
+				<article class="card profile" id="profile" aria-live="polite"></article>
+			</section>
+
+			<!-- Ranking -->
+			<section class="card needs-metric">
+				<div class="card-head">
+					<div>
+						<h2 id="chartTitle">Ranking</h2>
+						<p class="sub">All 50 states and D.C., highest to lowest. The gold line marks the U.S. national figure.</p>
+					</div>
+				</div>
+				<div class="chart-body"><div id="chartWrap"></div></div>
+				<p class="na-msg"></p>
+			</section>
+
+			<!-- Trends -->
+			<section class="card">
+				<div class="card-head">
+					<div>
+						<h2>Eight years of change</h2>
+						<p class="sub" id="trendSub">Every state's path in grey, the U.S. in gold. Select a state to follow it.</p>
+					</div>
+				</div>
+				<div class="grid grid-trend">
+					<div>
+						<h3 class="mini-title" id="trendTitleA"></h3>
+						<div id="trendA"></div>
+					</div>
+					<div>
+						<h3 class="mini-title" id="trendTitleB"></h3>
+						<div id="trendB"></div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Participation analysis -->
+			<section class="grid grid-analysis">
+				<article class="card needs-metric">
+					<div class="card-head">
+						<div>
+							<h2 id="scatterTitle">Participation vs. score</h2>
+							<p class="sub" id="scatterSub"></p>
+						</div>
+					</div>
+					<div class="chart-body">
+						<div class="legend groups" id="groupLegend"></div>
+						<div id="scatterWrap"></div>
+					</div>
+					<p class="na-msg"></p>
+				</article>
+
+				<article class="card">
+					<div class="card-head">
+						<div>
+							<h2>Compare like with like</h2>
+							<p class="sub" id="groupSub">Average across states grouped by how many graduates took the test.</p>
+						</div>
+					</div>
+					<div class="needs-metric">
+						<div class="chart-body"><div id="groupWrap"></div></div>
+					</div>
+					<ul class="insights" id="insights"></ul>
+				</article>
+			</section>
+
+			<!-- Table view: every value, readable without hovering -->
+			<details class="card table-card">
+				<summary>View all data for <span id="tableYear"></span> as a table</summary>
+				<div class="table-scroll">
+					<table id="dataTable"></table>
+				</div>
+			</details>
+
+			<footer class="footer">
+				<div class="facts">
+					<div class="fact">
+						<h3>Source</h3>
+						<p>ACT, Inc., <i>Average ACT Scores by State</i>, graduating classes 2018–2025 (2019 via NCES
+							<i>Digest of Education Statistics</i>, table 226.60). Covers all 50 states and Washington, D.C.;
+							D.C. appears in the charts and table but not on the map. Data and original PDFs are in the
+							<a href="data/README.md">data folder</a>.</p>
+					</div>
+					<div class="fact">
+						<h3>Benchmarks</h3>
+						<p>Minimum scores linked to a 50% chance of a B or better in a first-year college course:
+							English 18, Reading 22, Math 22, Science 23. ACT did not publish state benchmark rates for 2019 or 2022.</p>
+					</div>
+					<div class="fact">
+						<h3>Read with care</h3>
+						<p>Compare states with similar participation. A state that drops mandatory testing usually sees its
+							average rise, because only college-bound students still take the test.</p>
+					</div>
+				</div>
+				<div class="credit">
+					<span>Mapped by <b>Abdullah Ameen</b></span>
+					<span>First published April 2019 &middot; Updated December 2026</span>
+					<span>&copy; 2019–2026 Abdullah Ameen</span>
+				</div>
+			</footer>
+		</main>
+
 		<!--Libraries-->
 		<script type="text/javascript" src="lib/d3.js"></script>
 		<script type="text/javascript" src="lib/topojson.min.js"></script>
-		<script type="text/javascript" src="lib/d3-queue.js"></script>
 		<script type="text/javascript" src="lib/simple-statistics.min.js"></script>
-	
-		
-		<!--Main JaveScript File-->
+
+		<!--Main JavaScript File-->
 		<script type="text/javascript" src="js/main.js"></script>
-		
+
 	</body>
-	
+
 </html>
